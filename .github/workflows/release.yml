@@ -1,7 +1,7 @@
 name: Publish to PyPI
 
 # Trusted publishing (OIDC): needs the owner-side pending-publisher
-# registration on pypi.org for project `unitsdb`, workflow `publish.yml`,
+# registration on pypi.org for project `unitsdb`, workflow `release.yml`,
 # environment `pypi`. No API token. Manual dispatch only.
 #
 # Wheels only: each platform wheel vendors the native library built from

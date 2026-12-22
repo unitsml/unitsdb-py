@@ -3,7 +3,7 @@ name: Wheels
 # Builds one release wheel per platform from the pinned native core (the
 # same stage ci.yml proves on every push), replays the repository fixtures
 # against the installed wheel, and uploads it as a workflow artifact.
-# Publishing to PyPI is the separate, owner-gated publish.yml.
+# Publishing to PyPI is the separate, owner-gated release.yml.
 
 on:
   workflow_dispatch:
@@ -11,7 +11,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/wheels.yml'
-      - '.github/workflows/publish.yml'
+      - '.github/workflows/release.yml'
 
 permissions:
   contents: read

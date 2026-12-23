@@ -1,32 +1,42 @@
 {
   "schema": "unitsdb.canonical-projection/1",
   "producer": {
-    "repository": "https://github.com/unitsml/unitsdb-ts",
-    "commit": "2f27dbd6a664fde498455159cccbf2fb2e78f154"
+    "repository": "https://github.com/unitsml/unitsdb-py",
+    "script": "scripts/build-dataset.py",
+    "script_digest": "sha256:3eec38727b6b494408944a4e7a0cb2ebe7c76d005ccda5c044a0140533ad4696"
+  },
+  "data_release": {
+    "repository": "https://github.com/unitsml/unitsdb",
+    "commit": "8f87f143f51c01096add553401904c8bb8697e16",
+    "tag": "v2.2.7",
+    "schema_version": "2.2.0"
   },
   "asset_sha256": {
-    "unitsdb.json": "595e987112aed69d06ac2e68fda4b12e58266d5577ccd8cd8aa2cdc56eb765d4",
-    "lookup-index.json": "f8220386880fa997fd9f12e897af6b8865e6b4bef6446bc8261a8985815cae49"
+    "unitsdb.json": "4d954a65bbd0e951702bfe86df03f61dda58cfe2b9fc7b2ce012a1317e2cc42a",
+    "lookup-index.json": "3e92b813fdefe935736d522fee3c5e8d62c58d1e5e0d2630817eacf9cc721dbb"
   },
   "tables": {
-    "units": 380,
+    "units": 445,
     "prefixes": 33,
     "dimensions": 93,
-    "quantities": 200,
+    "quantities": 202,
+    "unit_systems": 8,
     "currencies": 178,
     "scales": 5
   },
   "lookup_keys": {
-    "unit_symbol": 414,
-    "unit_id": 760,
-    "unit_uri": 429,
+    "unit_symbol": 463,
+    "unit_id": 825,
+    "unit_uri": 478,
     "prefix_symbol": 33,
     "prefix_id": 66,
     "dimension_id": 92,
-    "quantity_id": 399,
+    "quantity_id": 401,
+    "unit_system_id": 15,
+    "unit_system_short": 8,
     "currency_code": 178,
     "currency_numeric": 178,
     "scale_id": 10,
-    "record_id": 1851
+    "record_id": 1933
   }
 }

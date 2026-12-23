@@ -12,6 +12,7 @@ class Collection(str, Enum):
     PREFIXES = "prefixes"
     DIMENSIONS = "dimensions"
     QUANTITIES = "quantities"
+    UNIT_SYSTEMS = "unit_systems"
     CURRENCIES = "currencies"
     SCALES = "scales"
 
@@ -24,6 +25,8 @@ class Lookup(str, Enum):
     PREFIX_ID = "prefix_id"
     DIMENSION_ID = "dimension_id"
     QUANTITY_ID = "quantity_id"
+    UNIT_SYSTEM_ID = "unit_system_id"
+    UNIT_SYSTEM_SHORT = "unit_system_short"
     CURRENCY_CODE = "currency_code"
     CURRENCY_NUMERIC = "currency_numeric"
     SCALE_ID = "scale_id"

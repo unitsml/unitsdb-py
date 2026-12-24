@@ -3,17 +3,17 @@
   "producer": {
     "repository": "https://github.com/unitsml/unitsdb-py",
     "script": "scripts/build-dataset.py",
-    "script_digest": "sha256:3eec38727b6b494408944a4e7a0cb2ebe7c76d005ccda5c044a0140533ad4696"
+    "script_digest": "sha256:280d2ac52a5c8acbcf46e401b77479331596a3d70f2a9d02078673c8290ab2c4"
   },
   "data_release": {
     "repository": "https://github.com/unitsml/unitsdb",
-    "commit": "8f87f143f51c01096add553401904c8bb8697e16",
-    "tag": "v2.2.7",
+    "commit": "2b460e97dba8690cc65964599e1f68c01bbdd3b1",
+    "tag": "v2.2.8",
     "schema_version": "2.2.0"
   },
   "asset_sha256": {
-    "unitsdb.json": "4d954a65bbd0e951702bfe86df03f61dda58cfe2b9fc7b2ce012a1317e2cc42a",
-    "lookup-index.json": "3e92b813fdefe935736d522fee3c5e8d62c58d1e5e0d2630817eacf9cc721dbb"
+    "unitsdb.json": "a1a6d725306ea8ae72adc796f4be57a6777a40e292c630dce743f33f2704f343",
+    "lookup-index.json": "e3a3d423e12760aa48ef158181adb0192bfaa5c1d6e278c3a41832317c1a7f95"
   },
   "tables": {
     "units": 445,

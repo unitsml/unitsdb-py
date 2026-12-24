@@ -20,7 +20,7 @@ release with PyYAML installed:
 
 ```sh
 python -m pip install pyyaml
-python scripts/build-dataset.py --data-dir ../unitsdb --rev v2.2.7 --out-dir src/unitsdb/data
+python scripts/build-dataset.py --data-dir ../unitsdb --rev v2.2.8 --out-dir src/unitsdb/data
 ```
 
 Regenerate the dataset whenever `scripts/build-dataset.py` changes or the

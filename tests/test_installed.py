@@ -57,16 +57,16 @@ class InstalledDataTests(unittest.TestCase):
                          "https://github.com/unitsml/unitsdb-py")
         self.assertEqual(manifest["producer"]["script"], "scripts/build-dataset.py")
         self.assertEqual(manifest["data_release"]["commit"],
-                         "8f87f143f51c01096add553401904c8bb8697e16")
-        self.assertEqual(manifest["data_release"]["tag"], "v2.2.7")
+                         "2b460e97dba8690cc65964599e1f68c01bbdd3b1")
+        self.assertEqual(manifest["data_release"]["tag"], "v2.2.8")
         self.assertEqual(manifest["data_release"]["schema_version"], "2.2.0")
         self.assertEqual(data["repository"], "https://github.com/unitsml/unitsdb")
-        self.assertEqual(data["commit"], "8f87f143f51c01096add553401904c8bb8697e16")
-        self.assertEqual(data["tag"], "v2.2.7")
+        self.assertEqual(data["commit"], "2b460e97dba8690cc65964599e1f68c01bbdd3b1")
+        self.assertEqual(data["tag"], "v2.2.8")
         self.assertEqual(data["schema_version"], "2.2.0")
-        # The upstream release file digests pin the exact unitsdb v2.2.7 data.
+        # The upstream release file digests pin the exact unitsdb v2.2.8 data.
         self.assertEqual(data["files"]["units.yaml"],
-                         "sha256:871fac96c4a80e064558c58b23419dc035f3093981833fa16721adc9acba6490")
+                         "sha256:f0c1c8e9e311a69cc48607421846b5b4575ab29dd6de614c5fdecd8c8bc5a79d")
         self.assertEqual(data["files"]["quantities.yaml"],
                          "sha256:821769aff084c7d6d4269195106961da63c43cf977e5a811ec14a42da6b014a6")
         self.assertEqual(data["files"]["unit_systems.yaml"],
@@ -75,13 +75,13 @@ class InstalledDataTests(unittest.TestCase):
                          "scripts/build-dataset.py")
 
     def test_final_unitsdb_data_revision(self):
-        # UnitsDB b210137 defined the US hundredweight as hecto-pound; v2.2.7
+        # UnitsDB b210137 defined the US hundredweight as hecto-pound; v2.2.8
         # keeps that definition.
         cwt = unitsdb.find("unit_id", "NISTu230")
         self.assertEqual(cwt["root_units"], [{
             "power": 1, "unit_reference": {"id": "NISTu201"}, "prefix_reference": {"id": "NISTp10_2"},
         }])
-        # v2.2.7 restores the degK compatibility symbol on kelvin; the
+        # v2.2.8 restores the degK compatibility symbol on kelvin; the
         # current unit wins the symbol lookup over the historic realization.
         kelvin = unitsdb.find("unit_symbol", "degK")
         self.assertIn({"type": "nist", "id": "NISTu5"}, kelvin["identifiers"])

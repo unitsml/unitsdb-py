@@ -6,7 +6,7 @@ Usage:
 
 `--data-dir` is a checkout of github.com/unitsml/unitsdb.  When `--rev` is
 given the YAML and schema files are read from that git revision (for example
-`v2.2.7`) without changing the working tree; otherwise the working tree is
+`v2.2.8`) without changing the working tree; otherwise the working tree is
 read and its HEAD commit is recorded.
 
 The script writes three files into `--out-dir` (default
@@ -557,7 +557,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--data-dir", required=True, type=Path,
                         help="unitsml/unitsdb checkout")
-    parser.add_argument("--rev", help="git revision to read (e.g. v2.2.7); default: working tree")
+    parser.add_argument("--rev", help="git revision to read (e.g. v2.2.8); default: working tree")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args(argv)
 

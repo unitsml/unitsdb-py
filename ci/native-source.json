@@ -6,8 +6,8 @@
   "native": null,
   "data": {
     "repository": "unitsml/unitsdb",
-    "revision": "8f87f143f51c01096add553401904c8bb8697e16",
-    "tag": "v2.2.7",
+    "revision": "2b460e97dba8690cc65964599e1f68c01bbdd3b1",
+    "tag": "v2.2.8",
     "schema_version": "2.2.0",
     "public": true,
     "projection": {
@@ -17,7 +17,7 @@
         "src/unitsdb/data/lookup-index.json",
         "src/unitsdb/data/manifest.json"
       ],
-      "note": "Projected from the unitsdb v2.2.7 YAML release. The units, prefixes, dimensions, quantities, currencies and scales tables match the unitsdb-ts v2.2.7 projection; unit_systems is projected from unit_systems.yaml."
+      "note": "Projected from the unitsdb v2.2.8 YAML release. The units, prefixes, dimensions, quantities, currencies and scales tables match the unitsdb-ts v2.2.8 projection; unit_systems is projected from unit_systems.yaml."
     }
   },
   "tests": [

@@ -1,7 +1,7 @@
 # UnitsDB for Python
 
 The wheel embeds the source-pinned UnitsDB dataset and its lookup tables,
-projected from the UnitsDB v2.2.8 release (schema 2.2.0; 445 units, 33
+projected from the UnitsDB v2.2.10 release (schema 2.3.0; 448 units, 33
 prefixes, 93 dimensions, 202 quantities, 8 unit systems, 178 currencies and
 5 scales). `unitsdb.manifest()` exposes the release pin, asset SHA-256 seals,
 and collection and lookup inventories.
@@ -47,15 +47,18 @@ record, never the internal cached mapping.
 
 `unitsdb.provenance()` returns the provenance block and
 `unitsdb.manifest()` returns the manifest. The dataset is pinned to
-`unitsml/unitsdb` v2.2.8
-(`2b460e97dba8690cc65964599e1f68c01bbdd3b1`); the six original collections
-match the canonical unitsdb-ts v2.2.8 projection and `unit_systems` is added
-from `unit_systems.yaml`.
+`unitsml/unitsdb` v2.2.10
+(`351ec628f3227f96d108bca478e51f4308b46a6b`); the six original collections
+match the canonical unitsdb-ts v2.2.10 projection and `unit_systems` is added
+from `unit_systems.yaml`. Unit records carry the schema 2.3.0
+`canonical_conversion` and `logarithmic_conversion` blocks (base, kind,
+coefficient and optional reference unit/value) and every identifier type
+supplied by the release, including `ucum` and `iec-62720`.
 
 Regenerate the bundled files from a unitsdb checkout with PyYAML installed:
 
 ```sh
-python scripts/build-dataset.py --data-dir ../unitsdb --rev v2.2.8 --out-dir src/unitsdb/data
+python scripts/build-dataset.py --data-dir ../unitsdb --rev v2.2.10 --out-dir src/unitsdb/data
 ```
 
 The generator reads the YAML from the given revision without touching the

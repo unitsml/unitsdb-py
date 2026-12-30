@@ -44,6 +44,10 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        # The wheel is py3-none-any: every platform builds the same file name.
+        # Upload it once so the release publish job merges a single artifact
+        # instead of extracting three copies onto the same path.
+        if: matrix.os == 'ubuntu-latest'
         with:
           name: wheels-${{ matrix.os }}
           path: dist/unitsdb-*.whl

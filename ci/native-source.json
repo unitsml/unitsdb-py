@@ -6,9 +6,9 @@
   "native": null,
   "data": {
     "repository": "unitsml/unitsdb",
-    "revision": "2b460e97dba8690cc65964599e1f68c01bbdd3b1",
-    "tag": "v2.2.8",
-    "schema_version": "2.2.0",
+    "revision": "351ec628f3227f96d108bca478e51f4308b46a6b",
+    "tag": "v2.2.10",
+    "schema_version": "2.3.0",
     "public": true,
     "projection": {
       "script": "scripts/build-dataset.py",
@@ -17,7 +17,7 @@
         "src/unitsdb/data/lookup-index.json",
         "src/unitsdb/data/manifest.json"
       ],
-      "note": "Projected from the unitsdb v2.2.8 YAML release. The units, prefixes, dimensions, quantities, currencies and scales tables match the unitsdb-ts v2.2.8 projection; unit_systems is projected from unit_systems.yaml."
+      "note": "Projected from the unitsdb v2.2.10 YAML release (schema 2.3.0). The units, prefixes, dimensions, quantities, currencies and scales tables match the unitsdb-ts v2.2.10 projection; unit_systems is projected from unit_systems.yaml. Unit records keep canonical_conversion, logarithmic_conversion and every identifier type (including ucum and iec-62720) as supplied."
     }
   },
   "tests": [

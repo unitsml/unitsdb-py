@@ -6,7 +6,7 @@ Usage:
 
 `--data-dir` is a checkout of github.com/unitsml/unitsdb.  When `--rev` is
 given the YAML and schema files are read from that git revision (for example
-`v2.2.8`) without changing the working tree; otherwise the working tree is
+`v2.2.10`) without changing the working tree; otherwise the working tree is
 read and its HEAD commit is recorded.
 
 The script writes three files into `--out-dir` (default
@@ -250,6 +250,27 @@ def project_unit(unit):
             compact(unit_ref_pair(item)) for item in conversion["root_units"]
         ]
         projected["canonical_conversion"] = canonical
+    logarithmic = unit.get("logarithmic_conversion")
+    if logarithmic is not None:
+        for field in ("base", "kind", "coefficient"):
+            if logarithmic.get(field) in (None, ""):
+                raise ProjectionError(
+                    "units: logarithmic_conversion requires base, kind and coefficient"
+                )
+        projected_logarithmic = {
+            "base": str(logarithmic["base"]),
+            "kind": str(logarithmic["kind"]),
+            "coefficient": str(logarithmic["coefficient"]),
+        }
+        if logarithmic.get("reference_unit") is not None:
+            projected_logarithmic["reference_unit"] = ref_id(
+                logarithmic["reference_unit"]
+            )
+        if logarithmic.get("reference_value") is not None:
+            projected_logarithmic["reference_value"] = str(
+                logarithmic["reference_value"]
+            )
+        projected["logarithmic_conversion"] = projected_logarithmic
     projected["short"] = unit.get("short")
     projected["status"] = unit.get("status")
     projected["root"] = unit.get("root")
@@ -440,7 +461,7 @@ def project(data_dir, rev, commit, tag):
         "generator": {
             "script": GENERATOR_SCRIPT,
             "script_digest": text_digest(script_bytes),
-            "projection": "unitsdb v2.2.0 canonical projection with unit_systems",
+            "projection": "unitsdb v2.3.0 canonical projection with unit_systems",
         },
         "counts": counts,
     }
@@ -544,10 +565,14 @@ def lookup_index(dataset):
             if table in ("dimensions", "quantities") and record.get("id"):
                 keys.append(record["id"])
             record_pairs.append((table, i, keys))
+    # Cross-collection identifier lookup: units win over prefixes on the
+    # shared UCUM codes ("m" is both the metre and the milli prefix), matching
+    # the unitsdb-ts findById order (units, prefixes, dimensions, quantities,
+    # currencies; first record wins on collisions).
     record_id = {}
     for table, i, keys in record_pairs:
         for key in keys:
-            if key is not None:
+            if key is not None and key not in record_id:
                 record_id[key] = [table, i]
     index["record_id"] = record_id
     return {key: {name: index[key][name] for name in sorted(index[key])} for key in index}
@@ -557,7 +582,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--data-dir", required=True, type=Path,
                         help="unitsml/unitsdb checkout")
-    parser.add_argument("--rev", help="git revision to read (e.g. v2.2.8); default: working tree")
+    parser.add_argument("--rev", help="git revision to read (e.g. v2.2.10); default: working tree")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args(argv)
 

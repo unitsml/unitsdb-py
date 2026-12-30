@@ -6,7 +6,7 @@ import unittest
 import unitsdb
 
 EXPECTED_TABLES = {
-    "units": 445,
+    "units": 448,
     "prefixes": 33,
     "dimensions": 93,
     "quantities": 202,
@@ -57,25 +57,25 @@ class InstalledDataTests(unittest.TestCase):
                          "https://github.com/unitsml/unitsdb-py")
         self.assertEqual(manifest["producer"]["script"], "scripts/build-dataset.py")
         self.assertEqual(manifest["data_release"]["commit"],
-                         "2b460e97dba8690cc65964599e1f68c01bbdd3b1")
-        self.assertEqual(manifest["data_release"]["tag"], "v2.2.8")
-        self.assertEqual(manifest["data_release"]["schema_version"], "2.2.0")
+                         "351ec628f3227f96d108bca478e51f4308b46a6b")
+        self.assertEqual(manifest["data_release"]["tag"], "v2.2.10")
+        self.assertEqual(manifest["data_release"]["schema_version"], "2.3.0")
         self.assertEqual(data["repository"], "https://github.com/unitsml/unitsdb")
-        self.assertEqual(data["commit"], "2b460e97dba8690cc65964599e1f68c01bbdd3b1")
-        self.assertEqual(data["tag"], "v2.2.8")
-        self.assertEqual(data["schema_version"], "2.2.0")
-        # The upstream release file digests pin the exact unitsdb v2.2.8 data.
+        self.assertEqual(data["commit"], "351ec628f3227f96d108bca478e51f4308b46a6b")
+        self.assertEqual(data["tag"], "v2.2.10")
+        self.assertEqual(data["schema_version"], "2.3.0")
+        # The upstream release file digests pin the exact unitsdb v2.2.10 data.
         self.assertEqual(data["files"]["units.yaml"],
-                         "sha256:f0c1c8e9e311a69cc48607421846b5b4575ab29dd6de614c5fdecd8c8bc5a79d")
+                         "sha256:c3ef6732c1615fc86ccc8e9e9fdfef6978cd0828a9709ffe85937c826655273e")
         self.assertEqual(data["files"]["quantities.yaml"],
-                         "sha256:821769aff084c7d6d4269195106961da63c43cf977e5a811ec14a42da6b014a6")
+                         "sha256:c53b0c81b94ef26d61a5c8d7cec1373b2f7a4f3136b12d5accab364ec649e770")
         self.assertEqual(data["files"]["unit_systems.yaml"],
-                         "sha256:be235beedc5c372f7fd47407e631af8750d2547c5e32a3c5e1c636ea9879d669")
+                         "sha256:a6a1490501744402129cffb96e9bbad47952dfe7a486964c3efc56696657a851")
         self.assertEqual(unitsdb.provenance()["generator"]["script"],
                          "scripts/build-dataset.py")
 
     def test_final_unitsdb_data_revision(self):
-        # UnitsDB b210137 defined the US hundredweight as hecto-pound; v2.2.8
+        # UnitsDB b210137 defined the US hundredweight as hecto-pound; v2.2.10
         # keeps that definition.
         cwt = unitsdb.find("unit_id", "NISTu230")
         self.assertEqual(cwt["root_units"], [{
@@ -88,6 +88,67 @@ class InstalledDataTests(unittest.TestCase):
         self.assertIn({"type": "unitsml", "id": "u:kelvin"}, kelvin["identifiers"])
         self.assertIsNone(kelvin.get("status"))
         self.assertIn("degK", [symbol["id"] for symbol in kelvin["symbols"]])
+
+    def test_schema_2_3_0_logarithmic_conversions(self):
+        units = unitsdb.records(unitsdb.Collection.UNITS)
+        logarithmic = {unit["short"]: unit["logarithmic_conversion"]
+                       for unit in units if "logarithmic_conversion" in unit}
+        self.assertEqual(set(logarithmic), {
+            "neper", "bel", "decibel", "decibel_milliwatt",
+            "decibel_watt", "decibel_volt", "decibel_microvolt",
+        })
+        # A ratio level keeps only base, kind and coefficient; a referenced
+        # level adds the reference unit id and the exact reference value.
+        self.assertEqual(logarithmic["neper"],
+                         {"base": "e", "kind": "field", "coefficient": "1"})
+        self.assertEqual(logarithmic["decibel"],
+                         {"base": "10", "kind": "power", "coefficient": "10"})
+        self.assertEqual(logarithmic["decibel_milliwatt"], {
+            "base": "10", "kind": "power", "coefficient": "10",
+            "reference_unit": {"id": "NISTu14"}, "reference_value": "0.001",
+        })
+        self.assertEqual(logarithmic["decibel_microvolt"], {
+            "base": "10", "kind": "field", "coefficient": "20",
+            "reference_unit": {"id": "NISTu16"}, "reference_value": "0.000001",
+        })
+        # The three units added with schema 2.3.0 are addressable.
+        for unit_id in ("u:decibel_watt", "u:decibel_volt", "u:decibel_microvolt"):
+            self.assertIn(unit_id, [item["id"] for item in unitsdb.find("unit_id", unit_id)["identifiers"]])
+        # canonical_conversion reaches every unit with a linear conversion path.
+        self.assertEqual(sum(1 for unit in units if "canonical_conversion" in unit), 409)
+        self.assertNotIn("canonical_conversion", unitsdb.find("unit_id", "u:neper"))
+
+    def test_schema_2_3_0_identifier_types(self):
+        units = unitsdb.records(unitsdb.Collection.UNITS)
+        prefixes = unitsdb.records(unitsdb.Collection.PREFIXES)
+        self.assertEqual(sum(1 for unit in units
+                             for item in unit["identifiers"] if item["type"] == "iec-62720"), 258)
+        self.assertEqual(sum(1 for unit in units
+                             for item in unit["identifiers"] if item["type"] == "ucum"), 148)
+        self.assertEqual(sum(1 for prefix in prefixes
+                             for item in prefix["identifiers"] if item["type"] == "ucum"), 24)
+        meter = unitsdb.find(unitsdb.Lookup.UNIT_ID, "NISTu1")
+        self.assertEqual(meter["identifiers"], [
+            {"type": "nist", "id": "NISTu1"},
+            {"type": "unitsml", "id": "u:meter"},
+            {"type": "ucum", "id": "m"},
+            {"type": "iec-62720", "id": "0112/2///62720#UAA726"},
+        ])
+        # Every identifier type is a lookup key.
+        self.assertEqual(unitsdb.find("unit_id", "0112/2///62720#UAA726"), meter)
+        self.assertEqual(unitsdb.find("record_id", "0112/2///62720#UAA726"), meter)
+        self.assertEqual([item["id"] for item in unitsdb.find("prefix_id", "u")["identifiers"]],
+                         ["NISTp10_-6", "p:micro", "u"])
+
+    def test_record_id_resolves_shared_ucum_codes_to_the_unit(self):
+        # "m" is the UCUM code of both the metre and the milli prefix. The
+        # per-collection lookups keep them apart, and the cross-collection
+        # record_id lookup resolves the unit first.
+        self.assertEqual(unitsdb.find("unit_id", "m")["short"], "meter")
+        self.assertEqual(unitsdb.find("prefix_id", "m")["short"], "milli")
+        self.assertEqual(unitsdb.find("record_id", "m")["short"], "meter")
+        self.assertEqual(unitsdb.find("record_id", "p:milli")["short"], "milli")
+        self.assertEqual(unitsdb.find("record_id", "NISTp10_-3")["short"], "milli")
 
     def test_unit_systems_are_bundled_and_addressable(self):
         systems = unitsdb.records(unitsdb.Collection.UNIT_SYSTEMS)

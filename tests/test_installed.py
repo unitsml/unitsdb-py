@@ -6,10 +6,10 @@ import unittest
 import unitsdb
 
 EXPECTED_TABLES = {
-    "units": 487,
+    "units": 498,
     "prefixes": 33,
-    "dimensions": 95,
-    "quantities": 206,
+    "dimensions": 96,
+    "quantities": 208,
     "unit_systems": 8,
     "currencies": 178,
     "scales": 5,
@@ -57,18 +57,18 @@ class InstalledDataTests(unittest.TestCase):
                          "https://github.com/unitsml/unitsdb-py")
         self.assertEqual(manifest["producer"]["script"], "scripts/build-dataset.py")
         self.assertEqual(manifest["data_release"]["commit"],
-                         "75613c91e1562deae2767b3331447b3222cf32b1")
-        self.assertEqual(manifest["data_release"]["tag"], "v2.2.12")
+                         "789d42e0ffd7ab334b28ba3ac333b6675293e200")
+        self.assertEqual(manifest["data_release"]["tag"], "v2.2.13")
         self.assertEqual(manifest["data_release"]["schema_version"], "2.3.0")
         self.assertEqual(data["repository"], "https://github.com/unitsml/unitsdb")
-        self.assertEqual(data["commit"], "75613c91e1562deae2767b3331447b3222cf32b1")
-        self.assertEqual(data["tag"], "v2.2.12")
+        self.assertEqual(data["commit"], "789d42e0ffd7ab334b28ba3ac333b6675293e200")
+        self.assertEqual(data["tag"], "v2.2.13")
         self.assertEqual(data["schema_version"], "2.3.0")
-        # The upstream release file digests pin the exact unitsdb v2.2.12 data.
+        # The upstream release file digests pin the exact unitsdb v2.2.13 data.
         self.assertEqual(data["files"]["units.yaml"],
-                         "sha256:0e1e7365f5527596656d550628c96e4b1153587d4cff029abaf08944e01421b9")
+                         "sha256:43fede9d4b57dfa149253007d37e9eca25e9afa23cf90e2f46239d072fcff538")
         self.assertEqual(data["files"]["quantities.yaml"],
-                         "sha256:32e68f2a87ed6d909fce5fa56bfa6e33360eebed9c478fdf5b5a57a4aa94e42b")
+                         "sha256:cde2f133bd85c9e224bc69a5e279dd9ec4a8bbf4ce4900a7e21c9f30e1cdd641")
         self.assertEqual(data["files"]["unit_systems.yaml"],
                          "sha256:a6a1490501744402129cffb96e9bbad47952dfe7a486964c3efc56696657a851")
         self.assertEqual(unitsdb.provenance()["generator"]["script"],
@@ -115,7 +115,7 @@ class InstalledDataTests(unittest.TestCase):
         for unit_id in ("u:decibel_watt", "u:decibel_volt", "u:decibel_microvolt"):
             self.assertIn(unit_id, [item["id"] for item in unitsdb.find("unit_id", unit_id)["identifiers"]])
         # canonical_conversion reaches every unit with a linear conversion path.
-        self.assertEqual(sum(1 for unit in units if "canonical_conversion" in unit), 448)
+        self.assertEqual(sum(1 for unit in units if "canonical_conversion" in unit), 459)
         self.assertNotIn("canonical_conversion", unitsdb.find("unit_id", "u:neper"))
 
     def test_schema_2_3_0_identifier_types(self):

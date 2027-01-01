@@ -57,16 +57,16 @@ class InstalledDataTests(unittest.TestCase):
                          "https://github.com/unitsml/unitsdb-py")
         self.assertEqual(manifest["producer"]["script"], "scripts/build-dataset.py")
         self.assertEqual(manifest["data_release"]["commit"],
-                         "789d42e0ffd7ab334b28ba3ac333b6675293e200")
-        self.assertEqual(manifest["data_release"]["tag"], "v2.2.13")
+                         "1162623d34ff5b47433e81959d558f783860c1c2")
+        self.assertEqual(manifest["data_release"]["tag"], "v2.2.14")
         self.assertEqual(manifest["data_release"]["schema_version"], "2.3.0")
         self.assertEqual(data["repository"], "https://github.com/unitsml/unitsdb")
-        self.assertEqual(data["commit"], "789d42e0ffd7ab334b28ba3ac333b6675293e200")
-        self.assertEqual(data["tag"], "v2.2.13")
+        self.assertEqual(data["commit"], "1162623d34ff5b47433e81959d558f783860c1c2")
+        self.assertEqual(data["tag"], "v2.2.14")
         self.assertEqual(data["schema_version"], "2.3.0")
-        # The upstream release file digests pin the exact unitsdb v2.2.13 data.
+        # The upstream release file digests pin the exact unitsdb v2.2.14 data.
         self.assertEqual(data["files"]["units.yaml"],
-                         "sha256:43fede9d4b57dfa149253007d37e9eca25e9afa23cf90e2f46239d072fcff538")
+                         "sha256:c3746f295d5481d354a60f0188438d99eab95d0dc78cc24aefc46cd4771a5346")
         self.assertEqual(data["files"]["quantities.yaml"],
                          "sha256:cde2f133bd85c9e224bc69a5e279dd9ec4a8bbf4ce4900a7e21c9f30e1cdd641")
         self.assertEqual(data["files"]["unit_systems.yaml"],
